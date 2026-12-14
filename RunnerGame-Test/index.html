@@ -28,6 +28,15 @@
       </div>
     </div>
     <script>
+      // Workaround for Unity 6000.7.0f1 JSPI SuspendError on touch events (uses Unity's built-in non-JSPI fallback)
+      if (typeof WebAssembly !== "undefined" && WebAssembly.promising) {
+        try {
+          delete WebAssembly.promising;
+        } catch (e) {
+          WebAssembly.promising = undefined;
+        }
+      }
+
       let canvas = document.querySelector("#unity-canvas");
       let fullscreenContainer = document.querySelector("#unity-fullscreen-container");
 
