@@ -32,8 +32,13 @@
       if (typeof WebAssembly !== "undefined" && WebAssembly.promising) {
         try {
           delete WebAssembly.promising;
-        } catch (e) {
-          WebAssembly.promising = undefined;
+        } catch (e) {}
+        if (WebAssembly.promising) {
+          try {
+            Object.defineProperty(WebAssembly, "promising", { value: undefined, writable: true, configurable: true });
+          } catch (e) {
+            WebAssembly.promising = undefined;
+          }
         }
       }
 
@@ -69,10 +74,10 @@
       var loaderUrl = buildUrl + "/TemplateData.loader.js";
       var config = {
         arguments: [],
-        primaryDataUrls: ["Build/globalgamemanagers","Build/globalgamemanagers.assets","Build/level0","Build/resources.assets","Build/Resources/unity_builtin_extra","Build/RuntimeInitializeOnLoads.json","Build/ScriptingAssemblies.json","Build/sharedassets0.assets","Build/sharedassets0.resource","Build/boot.config","Build/Il2CppData/Metadata/global-metadata.dat","Build/Resources/unity default resources"],
+        primaryDataUrls: ["Build/globalgamemanagers.br","Build/globalgamemanagers.assets.br","Build/level0.br","Build/resources.assets.br","Build/Resources/unity_builtin_extra.br","Build/RuntimeInitializeOnLoads.json.br","Build/ScriptingAssemblies.json.br","Build/sharedassets0.assets.br","Build/sharedassets0.resource.br","Build/boot.config.br","Build/Il2CppData/Metadata/global-metadata.dat.br","Build/Resources/unity default resources.br"],
         secondaryDataUrls: [],
-        frameworkUrl: buildUrl + "/TemplateData.framework.js",
-        codeUrl: buildUrl + "/TemplateData.wasm",
+        frameworkUrl: buildUrl + "/TemplateData.framework.js.br",
+        codeUrl: buildUrl + "/TemplateData.wasm.br",
         streamingAssetsUrl: "StreamingAssets",
 
         // If you have a custom web site structure, or want to place multiple Unity build instances on the same page,
@@ -120,7 +125,7 @@
 
         // To lower canvas resolution on mobile devices to gain some
         // performance, uncomment the following line:
-        // config.devicePixelRatio = 1;
+        config.devicePixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
 
 
       } else {
